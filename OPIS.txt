@@ -1,0 +1,38 @@
+﻿Przeglądarka logów
+==================
+
+Aplikacja dla Windows służy do przeglądania i przeszukiwania logów TXT.
+Powstała w C# z użyciem Windows Forms i .NET Framework 4.8.
+Czas realizacji wyniósł 32 godziny.
+
+Uruchomienie i obsługa
+
+1. Rozpakuj archiwum i uruchom C#-zad-1.exe. W Przegladarka-logow.zip
+   program jest w głównym folderze, a w Zadanie1_CSharp.zip w folderze
+   Program. Zostaw plik C#-zad-1.exe.config obok pliku EXE.
+2. Kliknij „Dodaj folder” i wybierz plik z listy. Program zapamiętuje
+   foldery. Podfoldery dodaj osobno.
+3. Wpisz frazę. „W pliku” wyszukuje każde wystąpienie. „We wszystkich”
+   przeszukuje wszystkie dodane foldery i pokazuje jeden wynik na pasujący
+   wiersz. Możesz włączyć rozróżnianie wielkości liter i wyrażenia regularne.
+4. Kliknij wynik, aby otworzyć wskazane miejsce w pliku. F3 i Shift+F3
+   przełączają wyniki. „Eksportuj do TXT” zapisuje wyniki ze wszystkich stron.
+
+Działanie i założenia
+
+Program czyta pliki w tle, porcjami po 64 KiB. Dzięki temu obsługuje logi
+powyżej 2 GB bez wczytywania ich w całości do pamięci. Strona podglądu mieści
+100 wierszy, a strona wyników 500 trafień. Odświeżanie co 10 sekund można
+włączyć osobno dla listy plików i podglądu.
+
+Bez znacznika BOM program przyjmuje UTF-8. Z BOM rozpoznaje też UTF-16 i UTF-32.
+
+Ograniczenia
+
+- Wyszukiwanie obejmuje jeden wiersz naraz. Limit zapytania wynosi 2048
+  jednostek UTF-16. Regex pomija wiersze powyżej 4 194 304 jednostek.
+  Przekroczenie limitu 500 ms na dopasowanie przerywa wyszukiwanie.
+- Aby uwzględnić w eksporcie nowe wpisy, ponów wyszukiwanie. Sprawdzanie
+  zmian za pomocą SHA-256 może spowolnić przeglądanie dużych i rosnących logów.
+- Przy niskiej rozdzielczości i dużym powiększeniu elementy okna mogą na
+  siebie nachodzić.
